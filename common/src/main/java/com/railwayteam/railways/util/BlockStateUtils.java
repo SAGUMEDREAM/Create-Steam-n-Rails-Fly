@@ -18,6 +18,7 @@
 
 package com.railwayteam.railways.util;
 
+import com.porting.PortingAllBlocks;
 import com.zurrtum.create.content.trains.track.TrackBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -58,7 +59,7 @@ public class BlockStateUtils {
     private static final Map<DyeColor, Block> WOOL_MAP_REVERSE = new HashMap<>();
     static {
         for (DyeColor color : DyeColor.values()) {
-            Block wool = Blocks.WOOL.pick(color);
+            Block wool = PortingAllBlocks.WOOL.pick(color);
             WOOL_MAP.put(wool, color);
             WOOL_MAP_REVERSE.put(color, wool);
         }
@@ -69,7 +70,7 @@ public class BlockStateUtils {
     }
 
     public static Block getWoolBlock(DyeColor color) {
-        return WOOL_MAP_REVERSE.getOrDefault(color, Blocks.WOOL.white());
+        return WOOL_MAP_REVERSE.getOrDefault(color, PortingAllBlocks.WOOL.white());
     }
 
     public static BlockState blockWithProperties(Block blockSource, BlockState propertySource) {

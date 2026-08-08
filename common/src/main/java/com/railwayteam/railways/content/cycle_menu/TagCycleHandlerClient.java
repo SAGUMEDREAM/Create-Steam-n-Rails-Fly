@@ -68,8 +68,8 @@ public class TagCycleHandlerClient {
 
     private static void openCycleMenu() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.gui.screen() != null) {
-            debug("not opening: screen already present ({})", mc.gui.screen().getClass().getName());
+        if (mc.screen != null) {
+            debug("not opening: screen already present ({})", mc.screen.getClass().getName());
             return;
         }
         if (mc.gameMode == null) {
@@ -90,13 +90,13 @@ public class TagCycleHandlerClient {
         CycleSelection selection = findSelection(player);
         if (selection == null) {
             debug("not opening: no cycle tag found for held items; main={}, off={}",
-                describe(player.getItemInHand(InteractionHand.MAIN_HAND)),
-                describe(player.getItemInHand(InteractionHand.OFF_HAND)));
+                    describe(player.getItemInHand(InteractionHand.MAIN_HAND)),
+                    describe(player.getItemInHand(InteractionHand.OFF_HAND)));
             return;
         }
 
         debug("opening menu: tag={}, cycleSize={}, template={}",
-            selection.tag().location(), CYCLE_TRACKER.getCycle(selection.tag()).size(), describe(selection.stack()));
+                selection.tag().location(), CYCLE_TRACKER.getCycle(selection.tag()).size(), describe(selection.stack()));
         ScreenOpener.open(new RadialTagCycleMenu(selection.tag(), CYCLE_TRACKER.getCycle(selection.tag()), selection.stack()));
     }
 
@@ -133,14 +133,14 @@ public class TagCycleHandlerClient {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         debug("tick: cyclePressed={}, altDown={}, boundKey={}, boundCode={}, cooldown={}, screen={}, main={}, off={}",
-            CRKeys.CYCLE_MENU.isPressed(),
-            CRKeys.altDown(),
-            CRKeys.CYCLE_MENU.getBoundKey(),
-            CRKeys.CYCLE_MENU.getBoundCode(),
-            COOLDOWN,
-            mc.gui.screen() == null ? "null" : mc.gui.screen().getClass().getName(),
-            player == null ? "no player" : describe(player.getItemInHand(InteractionHand.MAIN_HAND)),
-            player == null ? "no player" : describe(player.getItemInHand(InteractionHand.OFF_HAND)));
+                CRKeys.CYCLE_MENU.isPressed(),
+                CRKeys.altDown(),
+                CRKeys.CYCLE_MENU.getBoundKey(),
+                CRKeys.CYCLE_MENU.getBoundCode(),
+                COOLDOWN,
+                mc.screen == null ? "null" : mc.screen.getClass().getName(),
+                player == null ? "no player" : describe(player.getItemInHand(InteractionHand.MAIN_HAND)),
+                player == null ? "no player" : describe(player.getItemInHand(InteractionHand.OFF_HAND)));
     }
 
     private static String describe(ItemStack stack) {

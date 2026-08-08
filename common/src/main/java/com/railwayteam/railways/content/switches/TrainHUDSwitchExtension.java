@@ -45,7 +45,7 @@ public class TrainHUDSwitchExtension {
 
     public static void renderOverlay(GuiGraphicsExtractor graphics, float partialTicks, int width, int height) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.gui.hud.isHidden() || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+        if (mc.options.hideGui || (mc.gameMode != null && mc.gameMode.getPlayerMode() == GameType.SPECTATOR))
             return;
 
         float progress = switchProgress.getValue(partialTicks);
@@ -65,9 +65,12 @@ public class TrainHUDSwitchExtension {
 
         if (progress > 0.99 && switchState != null) {
             switch (switchState) {
-                case NORMAL -> CRGuiTextures.getForSwitch(switchState, isWrong).render(graphics, baseX + 152, baseY - 13);
-                case REVERSE_LEFT -> CRGuiTextures.getForSwitch(switchState, isWrong).render(graphics, baseX + 142, baseY - 13);
-                case REVERSE_RIGHT -> CRGuiTextures.getForSwitch(switchState, isWrong).render(graphics, baseX + 162, baseY - 13);
+                case NORMAL ->
+                        CRGuiTextures.getForSwitch(switchState, isWrong).render(graphics, baseX + 152, baseY - 13);
+                case REVERSE_LEFT ->
+                        CRGuiTextures.getForSwitch(switchState, isWrong).render(graphics, baseX + 142, baseY - 13);
+                case REVERSE_RIGHT ->
+                        CRGuiTextures.getForSwitch(switchState, isWrong).render(graphics, baseX + 162, baseY - 13);
             }
             if (isLocked)
                 CRGuiTextures.TRAIN_HUD_SWITCH_LOCKED.render(graphics, baseX + 134, baseY - 13);

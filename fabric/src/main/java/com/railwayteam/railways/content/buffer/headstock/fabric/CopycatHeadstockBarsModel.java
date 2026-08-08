@@ -61,7 +61,9 @@ public class CopycatHeadstockBarsModel extends WrapperBlockStateModel {
     ) {
         BlockStateModel materialModel = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(material);
         List<BlockStateModelPart> materialParts = new ArrayList<>();
-        WrapperBlockStateModel.addPartsWithInfo(materialModel, world, pos, material, random, materialParts);
+        if (materialModel instanceof WrapperBlockStateModel wrapperBlockStateModel) {
+            wrapperBlockStateModel.addPartsWithInfo(world, pos, material, random, materialParts);
+        }
 
         addRetexturedParts(materialModel, materialParts, random, shouldUncull, output);
     }

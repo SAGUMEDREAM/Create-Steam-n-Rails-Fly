@@ -18,13 +18,11 @@
 
 package com.railwayteam.railways.content.buffer;
 
-import com.tterrag.registrate.util.nullness.NonNullBiFunction;
-import com.tterrag.registrate.util.nullness.NonNullFunction;
-import com.tterrag.registrate.util.nullness.NonNullSupplier;
+import com.porting_tterrag.registrate.util.nullness.NonNullBiFunction;
+import com.porting_tterrag.registrate.util.nullness.NonNullFunction;
+import com.porting_tterrag.registrate.util.nullness.NonNullSupplier;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;

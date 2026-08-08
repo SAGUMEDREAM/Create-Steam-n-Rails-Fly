@@ -21,6 +21,7 @@ package com.railwayteam.railways.base.data.recipe;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.zurrtum.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import com.zurrtum.create.content.processing.sequenced.SequencedAssemblyRecipeBuilder;
 import com.zurrtum.create.content.trains.track.TrackMaterial;

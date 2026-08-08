@@ -18,7 +18,7 @@ import com.railwayteam.railways.util.Utils;
 import com.zurrtum.create.AllShapes;
 import com.zurrtum.create.catnip.data.Couple;
 import com.zurrtum.create.client.AllTrackMaterialModels.TrackModelHolder;
-import com.zurrtum.create.client.content.trains.track.RailwaysTrackVisualBridge;
+import com.zurrtum.create_fly.client.content.trains.track.RailwaysTrackVisualBridge;
 import com.zurrtum.create.client.content.trains.track.TrackRenderer.SegmentAngles;
 import com.zurrtum.create.content.trains.track.BezierConnection;
 import net.minecraft.core.BlockPos;

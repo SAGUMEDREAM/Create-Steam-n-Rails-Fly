@@ -11,6 +11,7 @@
 package com.railwayteam.railways.content.animated_flywheel;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.porting.PortingClientUtil;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.content.palettes.PalettesFlywheelBlock;
@@ -100,7 +101,7 @@ public final class FlywheelMovementRender implements MovementRenderBehaviour {
         BlockState blockState = context.state;
         Direction.Axis axis = blockState.getValue(BlockStateProperties.AXIS);
         Direction direction = axis.getPositive();
-        int light = LightCoordsUtil.getLightCoords(renderWorld, pos);
+        int light = PortingClientUtil.getLightCoords(renderWorld, pos);
 
         float shaftAngle = Mth.DEG_TO_RAD * KineticBlockEntityVisual.rotationOffset(blockState, axis, pos);
         SuperByteBuffer shaftBuffer = CachedBuffers.block(KINETIC_BLOCK, shaft(axis))

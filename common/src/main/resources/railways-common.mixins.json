@@ -19,6 +19,7 @@
     "AccessorOrientedContraptionEntity",
     "AccessorPortableStorageInterfaceBlockEntity",
     "AccessorScheduleRuntime",
+    "AccessorSegmentAngles",
     "AccessorToolboxBlockEntity",
     "AccessorToolboxInventory",
     "AccessorTrackPlacement$PlacementInfo",

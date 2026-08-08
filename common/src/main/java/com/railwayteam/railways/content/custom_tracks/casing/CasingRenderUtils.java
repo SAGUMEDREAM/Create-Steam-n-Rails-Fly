@@ -14,13 +14,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.porting.PortingClientUtil;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
 import com.railwayteam.railways.registry.CRBlockPartials;
 import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.zurrtum.create.catnip.data.Couple;
 import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.catnip.math.AngleHelper;
-import com.zurrtum.create.client.catnip.math.VecHelper;
 import com.zurrtum.create.client.catnip.render.SuperBufferFactory;
 import com.zurrtum.create.client.catnip.render.SuperByteBufferRenderState;
 import com.zurrtum.create.client.flywheel.api.instance.InstancerProvider;
@@ -48,7 +47,6 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -79,12 +77,7 @@ public abstract class CasingRenderUtils {
 
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level != null && minecraft.levelRenderer != null) {
-            minecraft.levelRenderer.invalidateCompiledGeometry(
-                minecraft.level,
-                minecraft.options,
-                minecraft.gameRenderer.mainCamera(),
-                minecraft.getBlockColors()
-            );
+            minecraft.levelRenderer.allChanged();
         }
     }
 
@@ -123,7 +116,7 @@ public abstract class CasingRenderUtils {
 
         if (heightDiff / connection.getLength() <= 4 / 30d) {
             for (Vec3 position : casingPositions(connection)) {
-                int light = LightCoordsUtil.getLightCoords(
+                int light = PortingClientUtil.getLightCoords(
                     level,
                     BlockPos.containing(position).offset(blockEntityPos)
                 );
@@ -141,7 +134,7 @@ public abstract class CasingRenderUtils {
         CasingSegmentAngles segments = new CasingSegmentAngles(connection);
         Identifier trackType = CRTrackMaterials.getType(connection.getMaterial());
         for (int i = 1; i < segments.length; i += 2) {
-            int light = LightCoordsUtil.getLightCoords(level, segments.lightPosition[i].offset(blockEntityPos));
+            int light = PortingClientUtil.getLightCoords(level, segments.lightPosition[i].offset(blockEntityPos));
             float zFightOffset = (i % 4) * 0.001f;
 
             Pose tie = segments.tieTransform[i].copy();

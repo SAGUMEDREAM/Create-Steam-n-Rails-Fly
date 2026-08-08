@@ -1,6 +1,7 @@
 package com.railwayteam.railways.util;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.porting.PortingClientUtil;
 import com.railwayteam.railways.content.custom_tracks.phantom.PhantomSpriteManager;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
 import com.railwayteam.railways.registry.CRBlockPartials;
@@ -71,7 +72,7 @@ public class CustomTrackOverlayRendering {
         return renderOverlay(level, pos, direction, bezier, ms, queue, model, scale, offsetToSide, trackState);
     }
 
-    private static boolean renderOverlay(LevelAccessor level, BlockPos pos, Direction.AxisDirection direction,
+    public static boolean renderOverlay(LevelAccessor level, BlockPos pos, Direction.AxisDirection direction,
                                          BezierTrackPointLocation bezier, PoseStack ms, SubmitNodeCollector queue,
                                          PartialModel model, float scale, boolean offsetToSide, BlockState trackState) {
         if (model == null)
@@ -87,7 +88,7 @@ public class CustomTrackOverlayRendering {
             .translate(.5, 0, .5)
             .scale(scale)
             .translate(offsetToSide ? .5 : -.5, 0, -.5)
-            .light(LightCoordsUtil.getLightCoords(level, pos))
+            .light(PortingClientUtil.getLightCoords(level, pos))
             .extractRenderState();
         geometry.submit(ms, queue);
         ms.popPose();

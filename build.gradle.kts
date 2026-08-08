@@ -108,6 +108,7 @@ dependencies {
     compileOnly("com.google.code.findbugs:jsr305:3.0.2")
     compileOnly("de.maxhenkel.voicechat:voicechat-api:${property("voicechat_api_version")}")
     compileOnly("mezz.jei:jei-${property("jei_fabric_version")}")
+//    compileOnly(rootProject.files("./run/mods/copycats-createfly-3.0.7-createfly+mc.26.1.2.jar"))
 
     annotationProcessor("io.github.llamalad7:mixinextras-common:${property("mixin_extras_version")}")
     implementation(include("io.github.llamalad7:mixinextras-fabric:${property("mixin_extras_version")}")!!)
@@ -343,7 +344,7 @@ val generateConnectedTextureSprites = tasks.register("generateConnectedTextureSp
                 }
         }
 
-        logger.lifecycle("Generated $spriteCount Create Fly 26.2 CT sprites from $sheetCount Railway sheets")
+        logger.lifecycle("Generated $spriteCount Create Fly 26.1 CT sprites from $sheetCount Railway sheets")
     }
 }
 

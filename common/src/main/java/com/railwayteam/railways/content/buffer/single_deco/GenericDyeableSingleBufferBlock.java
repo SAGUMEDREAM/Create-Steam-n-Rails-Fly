@@ -18,7 +18,7 @@
 
 package com.railwayteam.railways.content.buffer.single_deco;
 
-import com.tterrag.registrate.util.nullness.NonNullFunction;
+import com.porting_tterrag.registrate.util.nullness.NonNullFunction;
 import com.zurrtum.create.catnip.math.VoxelShaper;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;

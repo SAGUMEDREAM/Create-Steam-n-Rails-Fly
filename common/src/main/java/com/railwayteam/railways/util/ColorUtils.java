@@ -18,6 +18,7 @@
 
 package com.railwayteam.railways.util;
 
+import com.porting.PortingAllItems;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -58,6 +59,6 @@ public class ColorUtils {
     }
 
     public static Item getDyeColorDyeItem(DyeColor color) {
-        return Items.DYE.pick(color);
+        return PortingAllItems.DYE.pick(color);
     }
 }

@@ -62,9 +62,6 @@ import com.railwayteam.railways.content.custom_bogeys.special.invisible.Invisibl
 import com.railwayteam.railways.content.custom_bogeys.special.monobogey.InvisibleMonoBogeyBlock;
 import com.railwayteam.railways.content.custom_bogeys.special.monobogey.MonoBogeyBlock;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingCollisionBlock;
-import com.railwayteam.railways.content.custom_tracks.gen_template.OutputPrefixer;
-import com.railwayteam.railways.content.custom_tracks.gen_template.TextureMaps;
-import com.railwayteam.railways.content.custom_tracks.gen_template.TrackGenTemplate;
 import com.railwayteam.railways.content.custom_tracks.generic_crossing.GenericCrossingBlock;
 import com.railwayteam.railways.content.custom_tracks.monorail.MonorailTrackBlock;
 import com.railwayteam.railways.content.handcar.HandcarBlock;
@@ -88,23 +85,22 @@ import com.railwayteam.railways.content.switches.TrackSwitchBlockItem;
 import com.railwayteam.railways.multiloader.CommonTags;
 import com.railwayteam.railways.util.FusedSupplier;
 import com.railwayteam.railways.util.ShapeWrapper;
-import com.zurrtum.create.AllTags;
+import com.zurrtum.create_fly.AllTags;
 import com.zurrtum.create.api.contraption.BlockMovementChecks;
 import com.zurrtum.create.content.trains.track.TrackBlock;
 import com.zurrtum.create.content.trains.track.TrackBlockItem;
 import com.zurrtum.create.content.trains.track.TrackMaterial;
-import com.zurrtum.create.foundation.block.ItemUseOverrides;
-import com.zurrtum.create.foundation.data.CreateRegistrate;
-import com.zurrtum.create.foundation.data.SharedProperties;
+import com.zurrtum.create_fly.foundation.block.ItemUseOverrides;
+import com.zurrtum.create_fly.foundation.data.CreateRegistrate;
+import com.zurrtum.create_fly.foundation.data.SharedProperties;
 import com.zurrtum.create.client.foundation.item.ItemDescription;
-import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
-import com.tterrag.registrate.util.entry.BlockEntry;
-import com.tterrag.registrate.util.entry.ItemEntry;
-import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
-import com.tterrag.registrate.util.nullness.NonNullConsumer;
-import com.tterrag.registrate.util.nullness.NonNullSupplier;
-import com.zurrtum.create.catnip.data.Couple;
+import com.porting_tterrag.registrate.providers.DataGenContext;
+import com.porting_tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.porting_tterrag.registrate.util.entry.BlockEntry;
+import com.porting_tterrag.registrate.util.entry.ItemEntry;
+import com.porting_tterrag.registrate.util.nullness.NonNullBiConsumer;
+import com.porting_tterrag.registrate.util.nullness.NonNullConsumer;
+import com.porting_tterrag.registrate.util.nullness.NonNullSupplier;
 import com.zurrtum.create.catnip.data.Pair;
 import com.zurrtum.create.catnip.math.VoxelShaper;
 import net.minecraft.core.Direction;
@@ -131,9 +127,9 @@ import java.util.function.Supplier;
 
 import static com.railwayteam.railways.util.CreateBehaviourCompat.interactionBehaviour;
 import static com.railwayteam.railways.util.CreateBehaviourCompat.movementBehaviour;
-import static com.zurrtum.create.foundation.data.BuilderTransformers.copycat;
-import static com.zurrtum.create.foundation.data.ModelGen.customItemModel;
-import static com.zurrtum.create.foundation.data.TagGen.*;
+import static com.zurrtum.create_fly.foundation.data.BuilderTransformers.copycat;
+import static com.zurrtum.create_fly.foundation.data.ModelGen.customItemModel;
+import static com.zurrtum.create_fly.foundation.data.TagGen.*;
 
 @SuppressWarnings("unused")
 public class CRBlocks {

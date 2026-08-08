@@ -18,8 +18,8 @@
 
 package com.railwayteam.railways.registry;
 
-import com.zurrtum.create.content.fluids.VirtualFluid;
-import com.tterrag.registrate.util.entry.FluidEntry;
+import com.zurrtum.create_fly.content.fluids.VirtualFluid;
+import com.porting_tterrag.registrate.util.entry.FluidEntry;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 

@@ -37,24 +37,22 @@ import com.railwayteam.railways.content.palettes.smokebox.PalettesSmokeboxBlock;
 import com.railwayteam.railways.content.palettes.trapdoors.PalettesTrapDoorBlock;
 import com.railwayteam.railways.util.BlockStateUtils;
 import com.railwayteam.railways.util.TextUtils;
-import com.zurrtum.create.AllTags;
+import com.zurrtum.create_fly.AllTags;
 import com.zurrtum.create.content.contraptions.behaviour.TrapdoorMovingInteraction;
 import com.zurrtum.create.content.decoration.MetalLadderBlock;
 import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorMovementBehaviour;
-import com.zurrtum.create.content.kinetics.flywheel.FlywheelBlock;
 import com.zurrtum.create.client.foundation.item.ItemDescription;
-import com.zurrtum.create.foundation.data.CreateRegistrate;
-import com.tterrag.registrate.builders.BlockBuilder;
-import com.tterrag.registrate.providers.ProviderType;
-import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
-import com.tterrag.registrate.util.entry.BlockEntry;
-import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
+import com.zurrtum.create_fly.foundation.data.CreateRegistrate;
+import com.porting_tterrag.registrate.builders.BlockBuilder;
+import com.porting_tterrag.registrate.providers.ProviderType;
+import com.porting_tterrag.registrate.providers.loot.RegistrateBlockLootTables;
+import com.porting_tterrag.registrate.util.entry.BlockEntry;
+import com.porting_tterrag.registrate.util.nullness.NonNullUnaryOperator;
 import com.zurrtum.create.catnip.data.Pair;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
@@ -84,7 +82,7 @@ import java.util.function.Supplier;
 import static com.railwayteam.railways.util.TextUtils.*;
 import static com.railwayteam.railways.util.CreateBehaviourCompat.interactionBehaviour;
 import static com.railwayteam.railways.util.CreateBehaviourCompat.movementBehaviour;
-import static com.zurrtum.create.foundation.data.ModelGen.customItemModel;
+import static com.zurrtum.create_fly.foundation.data.ModelGen.customItemModel;
 
 public class CRPalettes {
     private static final CreateRegistrate REGISTRATE = Railways.registrate();
@@ -617,7 +615,7 @@ public class CRPalettes {
     @SafeVarargs
     private static BlockEntry<?> locometalTrapdoor(TransformerProvider transformer, PalettesColor color, String colorString, String colorName, TagKey<Item>... tags) {
         TagKey<Item>[] trapdoorTags = Arrays.copyOf(tags, tags.length + 1);
-        trapdoorTags[trapdoorTags.length - 1] = BlockItemTags.TRAPDOORS.item();
+        trapdoorTags[trapdoorTags.length - 1] = ItemTags.TRAPDOORS;
         return REGISTRATE.block(joinUnderscore(colorString, "locometal_trapdoor"), PalettesTrapDoorBlock::new)
             .transform(transformer.get())
             .transform(BuilderTransformers.locometalTrapdoor(color))

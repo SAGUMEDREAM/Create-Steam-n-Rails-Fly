@@ -19,7 +19,7 @@
 package com.railwayteam.railways.content.smokestack.block;
 
 import com.railwayteam.railways.util.ShapeWrapper;
-import com.zurrtum.create.AllTags;
+import com.zurrtum.create_fly.AllTags;
 import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import com.zurrtum.create.foundation.block.IBE;
 import com.zurrtum.create.foundation.block.ProperWaterloggedBlock;

@@ -19,24 +19,23 @@
 package com.railwayteam.railways.registry;
 
 import com.google.common.collect.ImmutableList;
+import com.porting.PortingAllBlocks;
 import com.railwayteam.railways.ModSetup;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.base.data.BuilderTransformers;
 import com.railwayteam.railways.content.conductor.ConductorCapItem;
 import com.railwayteam.railways.content.conductor.remote_lens.RemoteLensItem;
-import com.railwayteam.railways.content.minecarts.MinecartJukebox;
-import com.railwayteam.railways.content.minecarts.MinecartWorkbench;
 import com.railwayteam.railways.content.palettes.painting.EmptyPaintPitcherItem;
 import com.railwayteam.railways.content.palettes.painting.PaintBrushItem;
 import com.railwayteam.railways.content.palettes.painting.PaintPitcherItem;
 import com.railwayteam.railways.registry.CRPalettes.DyedOnlyPalettesColorList;
 import com.railwayteam.railways.util.TextUtils;
-import com.zurrtum.create.AllTags;
+import com.zurrtum.create_fly.AllTags;
 import com.zurrtum.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.zurrtum.create.content.trains.track.TrackMaterial;
-import com.zurrtum.create.foundation.data.CreateRegistrate;
-import com.tterrag.registrate.builders.ItemBuilder;
-import com.tterrag.registrate.util.entry.ItemEntry;
+import com.zurrtum.create_fly.foundation.data.CreateRegistrate;
+import com.porting_tterrag.registrate.builders.ItemBuilder;
+import com.porting_tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -44,7 +43,6 @@ import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MinecartItem;
 
 import java.util.EnumMap;
@@ -70,7 +68,7 @@ public class CRItems {
     }
 
     public static Item woolByColor(DyeColor color) {
-        return Items.WOOL.pick(color);
+        return PortingAllBlocks.WOOL.pick(color).asItem();
     }
 
     public static final ItemEntry<? extends Item> ITEM_BENCHCART = makeMinecart("benchcart", CREntities.CART_BLOCK)

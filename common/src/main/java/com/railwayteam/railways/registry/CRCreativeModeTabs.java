@@ -1,5 +1,6 @@
 package com.railwayteam.railways.registry;
 
+import com.porting_tterrag.registrate.util.entry.RegistryEntry;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.conductor.ConductorCapItem;
 import com.zurrtum.create.content.processing.sequenced.SequencedAssemblyItem;
@@ -165,7 +166,7 @@ public class CRCreativeModeTabs {
         }
     }
 
-    private static boolean isInCreativeTab(com.tterrag.registrate.util.entry.RegistryEntry<?> entry, ResourceKey<CreativeModeTab> tab) {
+    private static boolean isInCreativeTab(RegistryEntry<?> entry, ResourceKey<CreativeModeTab> tab) {
         return com.railwayteam.railways.registry.fabric.CRCreativeModeTabsImpl.isInCreativeTab(entry, tab);
     }
 

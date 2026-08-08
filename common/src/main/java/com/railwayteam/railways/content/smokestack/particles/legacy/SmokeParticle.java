@@ -18,6 +18,7 @@
 
 package com.railwayteam.railways.content.smokestack.particles.legacy;
 
+import com.porting.PortingClientUtil;
 import com.railwayteam.railways.config.CRConfigs;
 import com.zurrtum.create.catnip.animation.LerpedFloat;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -26,10 +27,8 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SimpleAnimatedParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import org.jetbrains.annotations.NotNull;
 
 public class SmokeParticle extends SimpleAnimatedParticle {
 
@@ -99,7 +98,7 @@ public class SmokeParticle extends SimpleAnimatedParticle {
 	@Override
 	public int getLightCoords(float partialTick) {
 		BlockPos blockPos = BlockPos.containing(this.x, this.y, this.z);
-		return this.level.isLoaded(blockPos) ? LightCoordsUtil.getLightCoords(level, blockPos) : 0;
+		return this.level.isLoaded(blockPos) ? PortingClientUtil.getLightCoords(level, blockPos) : 0;
 	}
 
 	public static class Factory implements ParticleProvider<SmokeParticleData> {

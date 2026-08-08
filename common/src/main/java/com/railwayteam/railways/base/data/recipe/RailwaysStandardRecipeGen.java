@@ -33,387 +33,390 @@ import com.railwayteam.railways.registry.CRTags;
 import com.railwayteam.railways.util.AbstractionUtils;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllItems;
-import com.tterrag.registrate.util.entry.ItemProviderEntry;
+import com.porting_tterrag.registrate.util.entry.ItemProviderEntry;
 import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.catnip.platform.CatnipServices;
+import com.zurrtum.create_fly.catnip.platform.CatnipServices;
 import net.minecraft.advancements.criterion.ItemPredicate;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.data.recipes.ShapelessRecipeBuilder;
-import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
-import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.data.recipes.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.SimpleCookingSerializer;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ItemLike;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
+import java.util.stream.Stream;
 
 @SuppressWarnings("unused")
 public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
 
     GeneratedRecipe TRACK_COUPLER = create(CRBlocks.TRACK_COUPLER)
-        .unlockedBy(Ingredients::railwayCasing)
-        .viaShaped(b -> b.define('=', Ingredients.ironSheet())
-            .define('#', Ingredients.redstone())
-            .define('T', Ingredients.railwayCasing())
-            .pattern("=")
-            .pattern("#")
-            .pattern("T"));
+            .unlockedBy(Ingredients::railwayCasing)
+            .viaShaped(b -> b.define('=', Ingredients.ironSheet())
+                             .define('#', Ingredients.redstone())
+                             .define('T', Ingredients.railwayCasing())
+                             .pattern("=")
+                             .pattern("#")
+                             .pattern("T"));
 
     GeneratedRecipe CONDUCTOR_WHISTLE = create(CRBlocks.CONDUCTOR_WHISTLE_FLAG)
-        .unlockedByTag(() -> CRTags.AllItemTags.CONDUCTOR_CAPS.tag)
-        .viaShapeless(b -> b
-            .requires(Ingredients.copperIngot())
-            .requires(Ingredients.brassNugget()));
+            .unlockedByTag(() -> CRTags.AllItemTags.CONDUCTOR_CAPS.tag)
+            .viaShapeless(b -> b
+                    .requires(Ingredients.copperIngot())
+                    .requires(Ingredients.brassNugget()));
 
     GeneratedRecipe REMOTE_LENS = create(CRItems.REMOTE_LENS)
-        .unlockedBy(Ingredients::precisionMechanism)
-        .viaShapeless(b -> b
-            .requires(Ingredients.precisionMechanism())
-            .requires(Ingredients.eyeOfEnder())
-            .requires(Ingredients.brassSheet()));
+            .unlockedBy(Ingredients::precisionMechanism)
+            .viaShapeless(b -> b
+                    .requires(Ingredients.precisionMechanism())
+                    .requires(Ingredients.eyeOfEnder())
+                    .requires(Ingredients.brassSheet()));
 
     GeneratedRecipe COALBURNER_STACK = create(CRBlocks.COALBURNER_STACKS.getFirst())
-        .unlockedBy(Ingredients::campfire)
-        .viaShaped(b -> b.define('#', Ingredients.ironSheet())
-            .define('+', Ingredients.campfire())
-            .pattern("# #")
-            .pattern("# #")
-            .pattern("#+#")
-        );
+            .unlockedBy(Ingredients::campfire)
+            .viaShaped(b -> b.define('#', Ingredients.ironSheet())
+                             .define('+', Ingredients.campfire())
+                             .pattern("# #")
+                             .pattern("# #")
+                             .pattern("#+#")
+            );
 
     GeneratedRecipe DIESEL_STACK = create(CRBlocks.DIESEL_STACK)
-        .unlockedBy(Ingredients::campfire)
-        .viaShaped(b -> b.define('#', Ingredients.ironSheet())
-            .define('*', Ingredients.propeller())
-            .pattern("#*#")
-        );
+            .unlockedBy(Ingredients::campfire)
+            .viaShaped(b -> b.define('#', Ingredients.ironSheet())
+                             .define('*', Ingredients.propeller())
+                             .pattern("#*#")
+            );
 
     GeneratedRecipe CABOOSE_STACK = create(CRBlocks.CABOOSESTYLE_STACK)
-        .unlockedBy(Ingredients::campfire)
-        .viaShaped(b -> b.define('#', Ingredients.ironSheet())
-            .define('+', Ingredients.campfire())
-            .define('.', Ingredients.ironNugget())
-            .pattern(".#.")
-            .pattern(" + ")
-        );
+            .unlockedBy(Ingredients::campfire)
+            .viaShaped(b -> b.define('#', Ingredients.ironSheet())
+                             .define('+', Ingredients.campfire())
+                             .define('.', Ingredients.ironNugget())
+                             .pattern(".#.")
+                             .pattern(" + ")
+            );
 
     GeneratedRecipe OILBURNER_STACK = create(CRBlocks.OILBURNER_STACKS.getFirst())
-        .unlockedBy(Ingredients::campfire)
-        .viaShaped(b -> b.define('#', Ingredients.ironSheet())
-            .define('+', Ingredients.campfire())
-            .pattern("# #")
-            .pattern("#+#")
-        );
+            .unlockedBy(Ingredients::campfire)
+            .viaShaped(b -> b.define('#', Ingredients.ironSheet())
+                             .define('+', Ingredients.campfire())
+                             .pattern("# #")
+                             .pattern("#+#")
+            );
 
     GeneratedRecipe STREAMLINED_STACK = create(CRBlocks.STREAMLINED_STACKS.getFirst())
-        .unlockedBy(Ingredients::campfire)
-        .viaShaped(b -> b.define('#', Ingredients.ironSheet())
-            .define('+', Ingredients.campfire())
-            .pattern("#+#")
-        );
+            .unlockedBy(Ingredients::campfire)
+            .viaShaped(b -> b.define('#', Ingredients.ironSheet())
+                             .define('+', Ingredients.campfire())
+                             .pattern("#+#")
+            );
 
     GeneratedRecipe WOODBURNER_STACK = create(CRBlocks.WOODBURNER_STACKS.getFirst())
-        .unlockedBy(Ingredients::campfire)
-        .viaShaped(b -> b.define('#', Ingredients.ironSheet())
-            .define('+', Ingredients.campfire())
-            .define('.', Ingredients.ironNugget())
-            .pattern(".#.")
-            .pattern("#+#")
-        );
+            .unlockedBy(Ingredients::campfire)
+            .viaShaped(b -> b.define('#', Ingredients.ironSheet())
+                             .define('+', Ingredients.campfire())
+                             .define('.', Ingredients.ironNugget())
+                             .pattern(".#.")
+                             .pattern("#+#")
+            );
 
     GeneratedRecipe LONG_STACK = create(CRBlocks.LONG_STACKS.getFirst())
-        .unlockedBy(Ingredients::campfire)
-        .viaShaped(b -> b.define('+', Ingredients.campfire())
-            .define('.', Ingredients.ironNugget())
-            .pattern(".+.")
-        );
+            .unlockedBy(Ingredients::campfire)
+            .viaShaped(b -> b.define('+', Ingredients.campfire())
+                             .define('.', Ingredients.ironNugget())
+                             .pattern(".+.")
+            );
 
     GeneratedRecipe SEMAPHORE = create(CRBlocks.SEMAPHORE)
-        .unlockedBy(AllItems.ELECTRON_TUBE)
-        .returns(4)
-        .viaShaped(b -> b
-            .define('C', Ingredients.andesiteCasing())
-            .define('T', Ingredients.electronTube())
-            .define('F', Ingredients.fence())
-            .define('S', Ingredients.ironSheet())
-            .pattern(" S ")
-            .pattern("FCT")
-            .pattern(" S ")
-        );
+            .unlockedBy(() -> AllItems.ELECTRON_TUBE)
+            .returns(4)
+            .viaShaped(b -> b
+                    .define('C', Ingredients.andesiteCasing())
+                    .define('T', Ingredients.electronTube())
+                    .define('F', Ingredients.fence())
+                    .define('S', Ingredients.ironSheet())
+                    .pattern(" S ")
+                    .pattern("FCT")
+                    .pattern(" S ")
+            );
 
     // FIXME: Recipe unlocking doesn't seem to work properly
     GeneratedRecipe ANDESITE_SWITCH = create(CRBlocks.ANDESITE_SWITCH)
-        .unlockedBy(Ingredients::andesiteCasing)
-        .viaShaped(b -> b
-            .define('L', Ingredients.lever())
-            .define('C', Ingredients.andesiteCasing())
-            .define('W', Ingredients.cogwheel())
-            .pattern("L")
-            .pattern("C")
-            .pattern("W")
-        );
+            .unlockedBy(Ingredients::andesiteCasing)
+            .viaShaped(b -> b
+                    .define('L', Ingredients.lever())
+                    .define('C', Ingredients.andesiteCasing())
+                    .define('W', Ingredients.cogwheel())
+                    .pattern("L")
+                    .pattern("C")
+                    .pattern("W")
+            );
 
     GeneratedRecipe BRASS_SWITCH = create(CRBlocks.BRASS_SWITCH)
-        .unlockedBy(Ingredients::precisionMechanism)
-        .viaShaped(b -> b
-            .define('L', Ingredients.lever())
-            .define('C', Ingredients.brassCasing())
-            .define('P', Ingredients.precisionMechanism())
-            .pattern("L")
-            .pattern("C")
-            .pattern("P")
-        );
+            .unlockedBy(Ingredients::precisionMechanism)
+            .viaShaped(b -> b
+                    .define('L', Ingredients.lever())
+                    .define('C', Ingredients.brassCasing())
+                    .define('P', Ingredients.precisionMechanism())
+                    .pattern("L")
+                    .pattern("C")
+                    .pattern("P")
+            );
 
     GeneratedRecipe HANDCAR = create(CRBlocks.HANDCAR)
-        .unlockedBy(Ingredients::contraptionControls)
-        .viaShaped(b -> b
-            .define('/', Ingredients.stick())
-            .define('%', Ingredients.andesiteAlloy())
-            .define('_', Ingredients.woodenSlab())
-            .define('C', Ingredients.contraptionControls())
-            .define('#', Ingredients.andesiteCasing())
-            .define('*', Ingredients.smallCog())
-            .pattern("/%/")
-            .pattern("_C_")
-            .pattern("#*#")
-        );
+            .unlockedBy(Ingredients::contraptionControls)
+            .viaShaped(b -> b
+                    .define('/', Ingredients.stick())
+                    .define('%', Ingredients.andesiteAlloy())
+                    .define('_', Ingredients.woodenSlab())
+                    .define('C', Ingredients.contraptionControls())
+                    .define('#', Ingredients.andesiteCasing())
+                    .define('*', Ingredients.smallCog())
+                    .pattern("/%/")
+                    .pattern("_C_")
+                    .pattern("#*#")
+            );
 
     GeneratedRecipe SMALL_BUFFER = create(CRBlocks.SMALL_BUFFER)
-        .unlockedBy(Ingredients::industrialIron)
-        .returns(4)
-        .viaShaped(b -> b
-            .define('#', Ingredients.industrialIron())
-            .define('_', Ingredients.ironSheet())
-            .define('I', Ingredients.shaft())
-            .pattern("#I_")
-        );
+            .unlockedBy(Ingredients::industrialIron)
+            .returns(4)
+            .viaShaped(b -> b
+                    .define('#', Ingredients.industrialIron())
+                    .define('_', Ingredients.ironSheet())
+                    .define('I', Ingredients.shaft())
+                    .pattern("#I_")
+            );
 
     GeneratedRecipe BIG_BUFFER = create(CRBlocks.BIG_BUFFER)
-        .unlockedBy(Ingredients::smallBuffer)
-        .returns(4)
-        .viaShaped(b -> b
-            .define('#', Ingredients.industrialIron())
-            .define('_', Ingredients.ironSheet())
-            .define('I', Ingredients.smallBuffer())
-            .pattern("#I_")
-        );
+            .unlockedBy(Ingredients::smallBuffer)
+            .returns(4)
+            .viaShaped(b -> b
+                    .define('#', Ingredients.industrialIron())
+                    .define('_', Ingredients.ironSheet())
+                    .define('I', Ingredients.smallBuffer())
+                    .pattern("#I_")
+            );
 
     GeneratedRecipe LINK_AND_PIN = create(Ingredients::linkPin)
-        .unlockedBy(Ingredients::industrialIron)
-        .returns(4)
-        .viaShaped(b -> b
-            .define('#', Ingredients.industrialIron())
-            .define('_', Ingredients.ironSheet())
-            .define('I', Ingredients.shaft())
-            .define(',', Ingredients.ironNugget())
-            .pattern("__ ")
-            .pattern("#I,")
-            .pattern("__ ")
-        );
+            .unlockedBy(Ingredients::industrialIron)
+            .returns(4)
+            .viaShaped(b -> b
+                    .define('#', Ingredients.industrialIron())
+                    .define('_', Ingredients.ironSheet())
+                    .define('I', Ingredients.shaft())
+                    .define(',', Ingredients.ironNugget())
+                    .pattern("__ ")
+                    .pattern("#I,")
+                    .pattern("__ ")
+            );
 
     GeneratedRecipe HEADSTOCK = create(Ingredients::headstock)
-        .unlockedBy(Ingredients::linkPin)
-        .viaShaped(b -> b
-            .define('#', Ingredients.linkPinTag())
-            .define('_', Ingredients.woodenSlab())
-            .pattern(" # ")
-            .pattern("___")
-        );
+            .unlockedBy(Ingredients::linkPin)
+            .viaShaped(b -> b
+                    .define('#', Ingredients.linkPinTag())
+                    .define('_', Ingredients.woodenSlab())
+                    .pattern(" # ")
+                    .pattern("___")
+            );
 
     GeneratedRecipe COPYCAT_HEADSTOCK = create(Ingredients::copycatHeadstock)
-        .unlockedBy(Ingredients::linkPin)
-        .viaShaped(b -> b
-            .define('#', Ingredients.linkPinTag())
-            .define('_', Ingredients.copycatPanel())
-            .pattern(" # ")
-            .pattern("___")
-        );
+            .unlockedBy(Ingredients::linkPin)
+            .viaShaped(b -> b
+                    .define('#', Ingredients.linkPinTag())
+                    .define('_', Ingredients.copycatPanel())
+                    .pattern(" # ")
+                    .pattern("___")
+            );
 
     GeneratedRecipe BUFFER = create(CRBlocks.TRACK_BUFFER)
-        .unlockedBy(Ingredients::headstock)
-        .viaShaped(b -> b
-            .define('#', Ingredients.industrialIron())
-            .define('>', Ingredients.headstockTag())
-            .define('=', Ingredients.girder())
-            .pattern(">>>")
-            .pattern("===")
-            .pattern("# #")
-        );
+            .unlockedBy(Ingredients::headstock)
+            .viaShaped(b -> b
+                    .define('#', Ingredients.industrialIron())
+                    .define('>', Ingredients.headstockTag())
+                    .define('=', Ingredients.girder())
+                    .pattern(">>>")
+                    .pattern("===")
+                    .pattern("# #")
+            );
 
     GeneratedRecipe RIVETED_LOCOMETAL = create(Styles.RIVETED.get(PalettesColor.NETHERITE))
-        .returns(8)
-        .setEmiDefault()
-        .viaStonecutting(Ingredients::ironBlock)
-        .create();
+            .returns(8)
+            .setEmiDefault()
+            .viaStonecutting(Ingredients::ironBlock)
+            .create();
 
     CyclingStyleList<PalettesRecipeList> LOCOMETAL_LADDERS = new CyclingStyleList<>(CycleGroupCategory.LADDERS, style ->
-        new PalettesRecipeList(color ->
-            new GeneratedRecipeBuilder("palettes/ladders", style.get(color))
-                .returns(2)
-                .setEmiDefault(color.isNetherite())
-                .viaStonecuttingTag(() -> CycleGroupCategory.BASE.getTag(color))
-                .create()
-        )
+            new PalettesRecipeList(color ->
+                    new GeneratedRecipeBuilder("palettes/ladders", style.get(color))
+                            .returns(2)
+                            .setEmiDefault(color.isNetherite())
+                            .viaStonecuttingTag(() -> CycleGroupCategory.BASE.getTag(color))
+                            .create()
+            )
     );
 
     PalettesRecipeList LOCOMETAL_DOORS = new PalettesRecipeList(color ->
-        new GeneratedRecipeBuilder("palettes/doors", Styles.HINGED_DOOR.get(color))
-            .setEmiDefault(color.isNetherite())
-            .unlockedByTag(Ingredients::woodenDoors)
-            .viaShapeless(b -> b
-                .requires(Ingredients.woodenDoors())
-                .requires(Styles.RIVETED.get(color))
-            )
+            new GeneratedRecipeBuilder("palettes/doors", Styles.HINGED_DOOR.get(color))
+                    .setEmiDefault(color.isNetherite())
+                    .unlockedByTag(Ingredients::woodenDoors)
+                    .viaShapeless(b -> b
+                            .requires(Ingredients.woodenDoors())
+                            .requires(Styles.RIVETED.get(color))
+                    )
     );
 
     PalettesRecipeList LOCOMETAL_TRAPDOORS = new PalettesRecipeList(color ->
-        new GeneratedRecipeBuilder("palettes/trapdoors", Styles.TRAPDOOR.get(color))
-            .setEmiDefault(color.isNetherite())
-            .unlockedByTag(Ingredients::woodenTrapdoors)
-            .viaShapeless(b -> b
-                .requires(Ingredients.woodenTrapdoors())
-                .requires(Styles.RIVETED.get(color))
-            )
+            new GeneratedRecipeBuilder("palettes/trapdoors", Styles.TRAPDOOR.get(color))
+                    .setEmiDefault(color.isNetherite())
+                    .unlockedByTag(Ingredients::woodenTrapdoors)
+                    .viaShapeless(b -> b
+                            .requires(Ingredients.woodenTrapdoors())
+                            .requires(Styles.RIVETED.get(color))
+                    )
     );
 
     PalettesRecipeList LOCOMETAL_WINDOWS = new PalettesRecipeList(color ->
-        new GeneratedRecipeBuilder("palettes/windows", Styles.SINGLE_PANE_WINDOW.get(color))
-            .setEmiDefault(color.isNetherite())
-            .unlockedByTag(Ingredients::colorlessGlass)
-            .viaShapeless(b -> b
-                .requires(Ingredients.colorlessGlass())
-                .requires(Styles.RIVETED.get(color))
-            )
+            new GeneratedRecipeBuilder("palettes/windows", Styles.SINGLE_PANE_WINDOW.get(color))
+                    .setEmiDefault(color.isNetherite())
+                    .unlockedByTag(Ingredients::colorlessGlass)
+                    .viaShapeless(b -> b
+                            .requires(Ingredients.colorlessGlass())
+                            .requires(Styles.RIVETED.get(color))
+                    )
     );
 
     PalettesRecipeList
-        HAZARD_STRIPES_DIAGONAL_BLACK_A = hazardStripesDiagonal(PalettesColor.BLACK, Styles.HAZARD_STRIPES_DIAGONAL_BLACK, false),
-        HAZARD_STRIPES_DIAGONAL_BLACK_B = hazardStripesDiagonal(PalettesColor.BLACK, Styles.HAZARD_STRIPES_DIAGONAL_BLACK, true),
-        HAZARD_STRIPES_DIAGONAL_WHITE_A = hazardStripesDiagonal(PalettesColor.WHITE, Styles.HAZARD_STRIPES_DIAGONAL_WHITE, false),
-        HAZARD_STRIPES_DIAGONAL_WHITE_B = hazardStripesDiagonal(PalettesColor.WHITE, Styles.HAZARD_STRIPES_DIAGONAL_WHITE, true)
-    ;
+            HAZARD_STRIPES_DIAGONAL_BLACK_A = hazardStripesDiagonal(PalettesColor.BLACK, Styles.HAZARD_STRIPES_DIAGONAL_BLACK, false),
+            HAZARD_STRIPES_DIAGONAL_BLACK_B = hazardStripesDiagonal(PalettesColor.BLACK, Styles.HAZARD_STRIPES_DIAGONAL_BLACK, true),
+            HAZARD_STRIPES_DIAGONAL_WHITE_A = hazardStripesDiagonal(PalettesColor.WHITE, Styles.HAZARD_STRIPES_DIAGONAL_WHITE, false),
+            HAZARD_STRIPES_DIAGONAL_WHITE_B = hazardStripesDiagonal(PalettesColor.WHITE, Styles.HAZARD_STRIPES_DIAGONAL_WHITE, true);
 
     private PalettesRecipeList hazardStripesDiagonal(PalettesColor baseColor, Styles hazardStyle, boolean flipped) {
         char c1 = flipped ? '.' : '#';
         char c2 = flipped ? '#' : '.';
 
         return new PalettesRecipeList(color ->
-            new GeneratedRecipeBuilder("palettes/hazard_stripes_" + (flipped ? "b" : "a") + "/", hazardStyle.get(color))
-                .setEmiDefault()
-                .unlockedBy(() -> Styles.SLASHED.get(baseColor).get())
-                .returns(4)
-                .viaShaped(b -> b
-                    .define(c1, Styles.SLASHED.get(color).get())
-                    .define(c2, Styles.SLASHED.get(baseColor).get())
-                    .pattern(".#")
-                    .pattern("#.")
-                )
+                new GeneratedRecipeBuilder("palettes/hazard_stripes_" + (flipped ? "b" : "a") + "/", hazardStyle.get(color))
+                        .setEmiDefault()
+                        .unlockedBy(() -> Styles.SLASHED.get(baseColor).get())
+                        .returns(4)
+                        .viaShaped(b -> b
+                                .define(c1, Styles.SLASHED.get(color).get())
+                                .define(c2, Styles.SLASHED.get(baseColor).get())
+                                .pattern(".#")
+                                .pattern("#.")
+                        )
         );
     }
 
     PalettesRecipeList LOCOMETAL_WRAPPING_BRASS = new PalettesRecipeList(color ->
-        new GeneratedRecipeBuilder("palettes/wrapping", Styles.BRASS_WRAPPED_SLASHED.get(color))
-            .unlockedBy(() -> Styles.SLASHED.get(color).get())
-            .returns(8)
-            .setEmiDefault(color.isNetherite())
-            .viaShaped(b -> b
-                .define('#', Styles.SLASHED.get(color).get())
-                .define('d', Ingredients.brassIngot())
-                .pattern("###")
-                .pattern("#d#")
-                .pattern("###")
-            )
+            new GeneratedRecipeBuilder("palettes/wrapping", Styles.BRASS_WRAPPED_SLASHED.get(color))
+                    .unlockedBy(() -> Styles.SLASHED.get(color).get())
+                    .returns(8)
+                    .setEmiDefault(color.isNetherite())
+                    .viaShaped(b -> b
+                            .define('#', Styles.SLASHED.get(color).get())
+                            .define('d', Ingredients.brassIngot())
+                            .pattern("###")
+                            .pattern("#d#")
+                            .pattern("###")
+                    )
     );
 
     PalettesRecipeList LOCOMETAL_WRAPPING_COPPER = new PalettesRecipeList(color ->
-        new GeneratedRecipeBuilder("palettes/wrapping", Styles.COPPER_WRAPPED_SLASHED.get(color))
-            .unlockedBy(() -> Styles.SLASHED.get(color).get())
-            .returns(8)
-            .setEmiDefault(color.isNetherite())
-            .viaShaped(b -> b
-                .define('#', Styles.SLASHED.get(color).get())
-                .define('d', Ingredients.copperIngot())
-                .pattern("###")
-                .pattern("#d#")
-                .pattern("###")
-            )
+            new GeneratedRecipeBuilder("palettes/wrapping", Styles.COPPER_WRAPPED_SLASHED.get(color))
+                    .unlockedBy(() -> Styles.SLASHED.get(color).get())
+                    .returns(8)
+                    .setEmiDefault(color.isNetherite())
+                    .viaShaped(b -> b
+                            .define('#', Styles.SLASHED.get(color).get())
+                            .define('d', Ingredients.copperIngot())
+                            .pattern("###")
+                            .pattern("#d#")
+                            .pattern("###")
+                    )
     );
 
     PalettesRecipeList LOCOMETAL_WRAPPING_IRON = new PalettesRecipeList(color ->
-        new GeneratedRecipeBuilder("palettes/wrapping", Styles.IRON_WRAPPED_SLASHED.get(color))
-            .unlockedBy(() -> Styles.SLASHED.get(color).get())
-            .returns(8)
-            .setEmiDefault(color.isNetherite())
-            .viaShaped(b -> b
-                .define('#', Styles.SLASHED.get(color).get())
-                .define('d', Ingredients.ironIngot())
-                .pattern("###")
-                .pattern("#d#")
-                .pattern("###")
-            )
+            new GeneratedRecipeBuilder("palettes/wrapping", Styles.IRON_WRAPPED_SLASHED.get(color))
+                    .unlockedBy(() -> Styles.SLASHED.get(color).get())
+                    .returns(8)
+                    .setEmiDefault(color.isNetherite())
+                    .viaShaped(b -> b
+                            .define('#', Styles.SLASHED.get(color).get())
+                            .define('d', Ingredients.ironIngot())
+                            .pattern("###")
+                            .pattern("#d#")
+                            .pattern("###")
+                    )
     );
 
     // cut a color to other blocks in the cycle
     CycleCategoryList<CyclingStyleList<PalettesRecipeList>> LOCOMETAL_CYCLING = new CycleCategoryList<>(category ->
-        new CyclingStyleList<>(category, style ->
-            new PalettesRecipeList(color ->
-                new GeneratedRecipeBuilder("palettes/cycling", style.get(color))
-                    .setEmiDefault(color.isNetherite() && style != category.baseStyle.get())
-                    .viaStonecuttingTag(() -> CRPalettes.CYCLE_GROUPS.get(Pair.of(color, style.cycleGroupCategory)))
-                    .create()
+            new CyclingStyleList<>(category, style ->
+                    new PalettesRecipeList(color ->
+                            new GeneratedRecipeBuilder("palettes/cycling", style.get(color))
+                                    .setEmiDefault(color.isNetherite() && style != category.baseStyle.get())
+                                    .viaStonecuttingTag(() -> CRPalettes.CYCLE_GROUPS.get(Pair.of(color, style.cycleGroupCategory)))
+                                    .create()
+                    )
             )
-        )
     );
 
     GeneratedRecipe FUEL_TANK = create(AbstractionUtils.getFluidTankBlockEntry())
-        .unlockedBy(AllBlocks.FLUID_TANK)
-        .viaShaped(b -> b
-            .define('S', Ingredients.sturdySheet())
-            .define('F', AllBlocks.FLUID_TANK.get())
-            .pattern("S")
-            .pattern("F")
-            .pattern("S")
-        );
+            .unlockedBy(() -> AllBlocks.FLUID_TANK)
+            .viaShaped(b -> b
+                    .define('S', Ingredients.sturdySheet())
+                    .define('F', AllBlocks.FLUID_TANK.asItem())
+                    .pattern("S")
+                    .pattern("F")
+                    .pattern("S")
+            );
 
     GeneratedRecipe PORTABLE_FUEL_INTERFACE = create(AbstractionUtils.getPortableFuelInterfaceBlockEntry())
-        .unlockedBy(AllBlocks.PORTABLE_FLUID_INTERFACE)
-        .viaShapeless(b -> b
-            .requires(Ingredients.railwayCasing())
-            .requires(Ingredients.chute())
-        );
+            .unlockedBy(() -> AllBlocks.PORTABLE_FLUID_INTERFACE)
+            .viaShapeless(b -> b
+                    .requires(Ingredients.railwayCasing())
+                    .requires(Ingredients.chute())
+            );
 
     GeneratedRecipe EMPTY_PAINT_PITCHER = create(Ingredients::emptyPaintPitcher)
-        .unlockedByTag(Ingredients::colorlessGlass)
-        .returns(5)
-        .viaShaped(b -> b
-            .define('G', Ingredients.colorlessGlass())
-            .pattern("G G")
-            .pattern("G G")
-            .pattern(" G ")
-        );
+            .unlockedByTag(Ingredients::colorlessGlass)
+            .returns(5)
+            .viaShaped(b -> b
+                    .define('G', Ingredients.colorlessGlass())
+                    .pattern("G G")
+                    .pattern("G G")
+                    .pattern(" G ")
+            );
 
     GeneratedRecipe PAINT_BRUSH = create(Ingredients::paintBrush)
-        .unlockedBy(Ingredients::feather)
-        .viaShaped(b -> b
-            .define('F', Ingredients.feather())
-            .define('_', Ingredients.ironIngot())
-            .define('|', Ingredients.stick())
-            .pattern("F")
-            .pattern("_")
-            .pattern("|")
-        );
+            .unlockedBy(Ingredients::feather)
+            .viaShaped(b -> b
+                    .define('F', Ingredients.feather())
+                    .define('_', Ingredients.ironIngot())
+                    .define('|', Ingredients.stick())
+                    .pattern("F")
+                    .pattern("_")
+                    .pattern("|")
+            );
 
     GeneratedRecipeBuilder create(Supplier<ItemLike> result) {
         return new GeneratedRecipeBuilder("/", result);
+    }
+
+    GeneratedRecipeBuilder create(ItemLike result) {
+        return new GeneratedRecipeBuilder("/", () -> result);
     }
 
     GeneratedRecipeBuilder create(Identifier result) {
@@ -427,6 +430,7 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
     public RailwaysStandardRecipeGen(PackOutput pOutput) {
         super(pOutput);
     }
+
     public @NotNull String getName() {
         return "Steam 'n' Rails Standard Recipes";
     }
@@ -465,15 +469,15 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
 
         GeneratedRecipeBuilder unlockedBy(Supplier<? extends ItemLike> item) {
             this.unlockedBy = () -> ItemPredicate.Builder.item()
-                .of(item.get())
-                .build();
+                                                         .of(BuiltInRegistries.ITEM, item.get())
+                                                         .build();
             return this;
         }
 
         GeneratedRecipeBuilder unlockedByTag(Supplier<TagKey<Item>> tag) {
             this.unlockedBy = () -> ItemPredicate.Builder.item()
-                .of(tag.get())
-                .build();
+                                                         .of(BuiltInRegistries.ITEM, tag.get())
+                                                         .build();
             return this;
         }
 
@@ -493,19 +497,19 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
 
         GeneratedRecipe viaShaped(UnaryOperator<ShapedRecipeBuilder> builder) {
             return register(consumer -> {
-                ShapedRecipeBuilder b = builder.apply(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, result.get(), amount));
+                ShapedRecipeBuilder b = builder.apply(ShapedRecipeBuilder.shaped(BuiltInRegistries.ITEM, RecipeCategory.MISC, result.get(), amount));
                 if (unlockedBy != null)
-                    b.unlockedBy("has_item", inventoryTrigger(unlockedBy.get()));
-                b.save(consumer, createLocation("crafting"));
+                    b.unlockedBy("has_item", RecipeProvider.inventoryTrigger(unlockedBy.get()));
+                consumer.accept(b);
             });
         }
 
         GeneratedRecipe viaShapeless(UnaryOperator<ShapelessRecipeBuilder> builder) {
             return register(consumer -> {
-                ShapelessRecipeBuilder b = builder.apply(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result.get(), amount));
+                ShapelessRecipeBuilder b = builder.apply(ShapelessRecipeBuilder.shapeless(BuiltInRegistries.ITEM, RecipeCategory.MISC, result.get(), amount));
                 if (unlockedBy != null)
-                    b.unlockedBy("has_item", inventoryTrigger(unlockedBy.get()));
-                b.save(consumer, createLocation("crafting"));
+                    b.unlockedBy("has_item", RecipeProvider.inventoryTrigger(unlockedBy.get()));
+                consumer.accept(b);
             });
         }
 
@@ -513,7 +517,7 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
             String path = loc.getPath();
             while (path.contains("//"))
                 path = path.replaceAll("//", "/");
-            return new Identifier(loc.getNamespace(), path);
+            return Identifier.fromNamespaceAndPath(loc.getNamespace(), path);
         }
 
         private Identifier createSimpleLocation(String recipeType) {
@@ -534,7 +538,7 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
 
         private Identifier getRegistryName() {
             return compatDatagenOutput == null ? CatnipServices.REGISTRIES.getKeyOrThrow(result.get()
-                .asItem()) : compatDatagenOutput;
+                                                                                               .asItem()) : compatDatagenOutput;
         }
 
         GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCooking(Supplier<? extends ItemLike> item) {
@@ -542,7 +546,14 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
         }
 
         GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCookingTag(Supplier<TagKey<Item>> tag) {
-            return unlockedByTag(tag).viaCookingIngredient(() -> Ingredient.of(tag.get()));
+            return unlockedByTag(tag).viaCookingIngredient(() -> {
+                Stream.Builder<Item> builder = Stream.builder();
+                BuiltInRegistries.ITEM.getTagOrEmpty(tag.get()).forEach(holder -> {
+                    builder.add(holder.value());
+                });
+                Stream<? extends ItemLike> stream = builder.build();
+                return Ingredient.of(stream);
+            });
         }
 
         GeneratedRecipeBuilder.GeneratedCookingRecipeBuilder viaCookingIngredient(Supplier<Ingredient> ingredient) {
@@ -554,7 +565,13 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
         }
 
         GeneratedStonecuttingRecipeBuilder viaStonecuttingTag(Supplier<TagKey<Item>> tag) {
-            return unlockedByTag(tag).viaStonecuttingIngrdient(() -> Ingredient.of(tag.get()));
+            return unlockedByTag(tag).viaStonecuttingIngrdient(() -> {
+                Stream.Builder<Item> builder = Stream.builder();
+                BuiltInRegistries.ITEM.getTagOrEmpty(tag.get()).forEach(holder -> {
+                    builder.add(holder.value());
+                });
+                return Ingredient.of(builder.build());
+            });
         }
 
         GeneratedStonecuttingRecipeBuilder viaStonecuttingIngrdient(Supplier<Ingredient> ingredient) {
@@ -573,8 +590,8 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
                 return register(consumer -> {
                     SingleItemRecipeBuilder b = builder.apply(SingleItemRecipeBuilder.stonecutting(ingredient.get(), RecipeCategory.MISC, result.get(), amount));
                     if (unlockedBy != null)
-                        b.unlockedBy("has_item", inventoryTrigger(unlockedBy.get()));
-                    b.save(consumer, createLocation("stonecutting"));
+                        b.unlockedBy("has_item", RecipeProvider.inventoryTrigger(unlockedBy.get()));
+                    consumer.accept(b);
                 });
             }
 
@@ -589,11 +606,11 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
             private float exp;
             private int cookingTime;
 
-            private final SimpleCookingSerializer<?>
-                FURNACE = (SimpleCookingSerializer<?>) RecipeSerializer.SMELTING_RECIPE,
-                SMOKER = (SimpleCookingSerializer<?>) RecipeSerializer.SMOKING_RECIPE,
-                BLAST = (SimpleCookingSerializer<?>) RecipeSerializer.BLASTING_RECIPE,
-                CAMPFIRE = (SimpleCookingSerializer<?>) RecipeSerializer.CAMPFIRE_COOKING_RECIPE;
+            private final RecipeSerializer
+                    FURNACE = SmeltingRecipe.SERIALIZER,
+                    SMOKER = SmokingRecipe.SERIALIZER,
+                    BLAST = BlastingRecipe.SERIALIZER,
+                    CAMPFIRE = CampfireCookingRecipe.SERIALIZER;
 
             GeneratedCookingRecipeBuilder(Supplier<Ingredient> ingredient) {
                 this.ingredient = ingredient;
@@ -638,7 +655,7 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
                 return create(BLAST, builder, .5f);
             }
 
-            private GeneratedRecipe create(SimpleCookingSerializer<?> serializer,
+            private GeneratedRecipe create(RecipeSerializer serializer,
                                            UnaryOperator<SimpleCookingRecipeBuilder> builder, float cookingTimeModifier) {
                 return register(consumer -> {
                     boolean isOtherMod = compatDatagenOutput != null;
@@ -646,12 +663,11 @@ public class RailwaysStandardRecipeGen extends RailwaysRecipeProvider {
                     // fix|me removed serializer from the cooking time + refactored with whatever intellij said
                     // can't really test this 'cause we don't have any cooking recipes yet, just assume it's fine for now
                     SimpleCookingRecipeBuilder b = builder.apply(
-                        SimpleCookingRecipeBuilder.campfireCooking(ingredient.get(), RecipeCategory.MISC, isOtherMod ? Items.DIRT : result.get(),
-                            exp, (int) (cookingTime * cookingTimeModifier)));
+                            SimpleCookingRecipeBuilder.campfireCooking(ingredient.get(), RecipeCategory.MISC, isOtherMod ? Items.DIRT : result.get(),
+                                    exp, (int) (cookingTime * cookingTimeModifier)));
                     if (unlockedBy != null)
-                        b.unlockedBy("has_item", inventoryTrigger(unlockedBy.get()));
-                    b.save(consumer, createSimpleLocation(CatnipServices.REGISTRIES.getKeyOrThrow(serializer)
-                        .getPath()));
+                        b.unlockedBy("has_item", RecipeProvider.inventoryTrigger(unlockedBy.get()));
+                    consumer.accept(b);
                 });
             }
         }

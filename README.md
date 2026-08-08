@@ -15,14 +15,14 @@ Ready-to-install builds are available on the [GitHub Releases page](https://gith
 
 ## Compatibility
 
-| Component | Required version |
-| --- | --- |
-| Minecraft | `26.2` exactly |
-| Mod loader | Fabric Loader `0.19.3` or newer |
-| Fabric API | `0.152.0+26.2` or newer |
+| Component | Required version                                                       |
+| --- |------------------------------------------------------------------------|
+| Minecraft | `26.1` exactly                                                         |
+| Mod loader | Fabric Loader `0.19.2` or newer                                        |
+| Fabric API | `0.152.0+26.1` or newer                                                |
 | Create | [Create Fly](https://github.com/ZurrTum/Create-Fly) `6.0.9-1` or newer |
-| Java | 25 |
-| This port | `1.7.2-fly.26.2-beta.2` |
+| Java | 25                                                                     |
+| This port | `1.7.2-fly.26.1-beta.2`                                                |
 
 This is a Fabric-only port. Forge and NeoForge are not supported. Use Create Fly rather than another Create implementation, and do not install the original Steam 'n' Rails JAR alongside this port.
 

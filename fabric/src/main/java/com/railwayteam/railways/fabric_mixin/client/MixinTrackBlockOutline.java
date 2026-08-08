@@ -13,6 +13,8 @@ package com.railwayteam.railways.fabric_mixin.client;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.porting.PortingClientUtil;
+import com.porting.PortingTrackBlockOutline;
 import com.railwayteam.railways.content.custom_tracks.monorail.CustomTrackBlockOutline;
 import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.zurrtum.create.AllItemTags;
@@ -22,11 +24,13 @@ import com.zurrtum.create.content.trains.track.TrackBlock;
 import com.zurrtum.create.content.trains.track.TrackBlockEntity;
 import com.zurrtum.create.content.trains.track.TrackShape;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -65,7 +69,7 @@ public class MixinTrackBlockOutline {
         method = "drawCurveSelection",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/client/content/trains/track/TrackBlockOutline;submitShape(Lnet/minecraft/world/phys/shapes/VoxelShape;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IF)V"
+            target = "Lcom/zurrtum/create/client/content/trains/track/TrackBlockOutline;renderShape(Lnet/minecraft/world/phys/shapes/VoxelShape;Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Ljava/lang/Boolean;)V"
         ),
         index = 0
     )
@@ -84,6 +88,16 @@ public class MixinTrackBlockOutline {
             : CustomTrackBlockOutline.convert(original, connection.getMaterial());
     }
 
+    // 26.2原始签名:
+    //    void railways$drawMaterialBlockShape(
+    //            Minecraft minecraft,
+    //            BlockPos pos,
+    //            float partialTicks,
+    //            SubmitNodeCollector queue,
+    //            PoseStack poseStack,
+    //            CallbackInfoReturnable<Boolean> cir
+    //    );
+
     /**
      * Create Fly's custom selection renderer dispatches only on TrackShape and consequently never
      * asks a custom TrackBlock for its actual VoxelShape.  Draw the material-aware block shape for
@@ -91,12 +105,12 @@ public class MixinTrackBlockOutline {
      */
     @Inject(method = "drawCustomBlockSelection", at = @At("HEAD"), cancellable = true)
     private static void railways$drawMaterialBlockShape(
-        Minecraft minecraft,
-        BlockPos pos,
-        float partialTicks,
-        SubmitNodeCollector queue,
-        PoseStack poseStack,
-        CallbackInfoReturnable<Boolean> cir
+            Minecraft minecraft,
+            BlockPos pos,
+            MultiBufferSource vertexConsumers,
+            Vec3 camPos,
+            PoseStack poseStack,
+            CallbackInfoReturnable<Boolean> cir
     ) {
         if (minecraft.level == null || minecraft.player == null)
             return;
@@ -107,7 +121,7 @@ public class MixinTrackBlockOutline {
 
         Identifier trackType = CRTrackMaterials.getType(trackBlock.getMaterial());
         if (!CRTrackMaterials.CRTrackType.MONORAIL.equals(trackType)
-            && !CRTrackMaterials.CRTrackType.NARROW_GAUGE.equals(trackType))
+                && !CRTrackMaterials.CRTrackType.NARROW_GAUGE.equals(trackType))
             return;
 
         if (!minecraft.level.getWorldBorder().isWithinBounds(pos)) {
@@ -121,19 +135,37 @@ public class MixinTrackBlockOutline {
             return;
         }
 
-        int color = TrackBlockOutline.BLACK_COLOR;
+        // 🎨 颜色逻辑（完全照搬26.2）
+        int color = PortingTrackBlockOutline.BLACK_COLOR;
+
         if (minecraft.player.getMainHandItem().is(AllItemTags.TRACKS)) {
-            color = TrackBlockOutline.RED_COLOR;
+            color = PortingTrackBlockOutline.RED_COLOR;
+
             if (!trackShape.isJunction()) {
-                BlockEntity blockEntity = minecraft.level.getBlockEntity(pos);
-                if (!(blockEntity instanceof TrackBlockEntity trackBlockEntity) || !trackBlockEntity.isTilted())
-                    color = TrackBlockOutline.WHITE_COLOR;
+                BlockEntity be = minecraft.level.getBlockEntity(pos);
+                if (!(be instanceof TrackBlockEntity tbe) || !tbe.isTilted()) {
+                    color = PortingTrackBlockOutline.WHITE_COLOR;
+                }
             }
         }
 
+        // ✅ 必须加：世界坐标 → 相机坐标
+        poseStack.pushPose();
+        poseStack.translate(
+                pos.getX() - camPos.x,
+                pos.getY() - camPos.y,
+                pos.getZ() - camPos.z
+        );
+
+        // ✅ 获取形状并转换材质
         VoxelShape blockShape = state.getShape(minecraft.level, pos);
         VoxelShape materialShape = CustomTrackBlockOutline.convert(blockShape, trackBlock.getMaterial());
-        TrackBlockOutline.submitShape(materialShape, poseStack, queue, color, partialTicks);
+
+        // ✅ 使用26.1兼容渲染
+        PortingClientUtil.submitShape(materialShape, poseStack, vertexConsumers, color, 1.0f);
+
+        poseStack.popPose();
+
         cir.setReturnValue(true);
     }
 }

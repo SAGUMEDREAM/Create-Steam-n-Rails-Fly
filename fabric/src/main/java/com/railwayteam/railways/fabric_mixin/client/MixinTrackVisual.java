@@ -18,7 +18,7 @@ import com.railwayteam.railways.registry.CRBlockPartials;
 import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.zurrtum.create.catnip.data.Iterate;
 import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.client.content.trains.track.RailwaysTrackVisualBridge;
+import com.zurrtum.create_fly.client.content.trains.track.RailwaysTrackVisualBridge;
 import com.zurrtum.create.client.content.trains.track.TrackRenderer.SegmentAngles;
 import com.zurrtum.create.client.content.trains.track.TrackVisual;
 import com.zurrtum.create.client.flywheel.api.visual.BlockEntityVisual;

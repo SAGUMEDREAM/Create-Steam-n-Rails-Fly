@@ -18,7 +18,7 @@
 
 package com.railwayteam.railways.util;
 
-import com.tterrag.registrate.util.entry.BlockEntry;
+import com.porting_tterrag.registrate.util.entry.BlockEntry;
 
 //So that mixin doesn't load all blocks
 @SuppressWarnings("SameReturnValue")

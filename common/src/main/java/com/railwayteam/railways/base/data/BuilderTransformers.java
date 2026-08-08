@@ -40,7 +40,6 @@ import com.railwayteam.railways.multiloader.Env;
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.content.palettes.RotatedPillarWindowBlock;
 import com.railwayteam.railways.content.palettes.boiler.BoilerBlock;
-import com.railwayteam.railways.content.palettes.boiler.BoilerGenerator;
 import com.railwayteam.railways.content.palettes.hazard_stripes.HazardStripesBlock;
 import com.railwayteam.railways.content.palettes.painting.PaintPitcherItem;
 import com.railwayteam.railways.content.palettes.smokebox.PalettesSmokeboxBlock;
@@ -57,27 +56,24 @@ import com.railwayteam.railways.registry.CRPalettes.WindowType;
 import com.railwayteam.railways.registry.CRPalettes.Wrapping;
 import com.railwayteam.railways.registry.CRTags;
 import com.railwayteam.railways.util.FusedSupplier;
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.AllTags;
+import com.zurrtum.create_fly.AllTags;
 import com.zurrtum.create.content.contraptions.behaviour.DoorMovingInteraction;
 import com.zurrtum.create.content.decoration.MetalLadderBlock;
 import com.zurrtum.create.content.kinetics.flywheel.FlywheelBlock;
-import com.zurrtum.create.foundation.data.SharedProperties;
+import com.zurrtum.create_fly.foundation.data.SharedProperties;
 import com.zurrtum.create.client.foundation.item.ItemDescription;
-import com.tterrag.registrate.builders.BlockBuilder;
-import com.tterrag.registrate.builders.ItemBuilder;
-import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
-import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
-import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
-import com.zurrtum.create.catnip.data.Couple;
-import net.minecraft.advancements.predicates.StatePropertiesPredicate;
+import com.porting_tterrag.registrate.builders.BlockBuilder;
+import com.porting_tterrag.registrate.builders.ItemBuilder;
+import com.porting_tterrag.registrate.providers.DataGenContext;
+import com.porting_tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.porting_tterrag.registrate.util.nullness.NonNullBiConsumer;
+import com.porting_tterrag.registrate.util.nullness.NonNullUnaryOperator;
+import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
@@ -104,7 +100,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Function;
 
 import static com.railwayteam.railways.util.CreateBehaviourCompat.interactionBehaviour;
-import static com.zurrtum.create.foundation.data.TagGen.pickaxeOnly;
+import static com.zurrtum.create_fly.foundation.data.TagGen.pickaxeOnly;
 
 public class BuilderTransformers {
     public static <B extends MonoBogeyBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> monobogey() {
@@ -183,7 +179,7 @@ public class BuilderTransformers {
                     var pool = LootPool.lootPool()
                         .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b)
                             .setProperties(StatePropertiesPredicate.Builder.properties()
-                                .hasProperty(VariableSmokeStackBlock.STYLE, style)
+                                                                           .hasProperty(VariableSmokeStackBlock.STYLE, style)
                             )
                         )
                         .setRolls(ConstantValue.exactly(1.0F))
@@ -266,7 +262,7 @@ public class BuilderTransformers {
             .tag(blockTags)
             .loot((lr, block) -> lr.add(block, lr.createDoorTable(block)))
             .item()
-            .tag(BlockItemTags.DOORS.item())
+            .tag(ItemTags.DOORS)
             .tag(itemTags)
             .transform(locometalDoorItemModel(color, type))
             .build();

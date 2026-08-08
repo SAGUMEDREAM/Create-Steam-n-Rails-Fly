@@ -20,8 +20,7 @@ package com.railwayteam.railways.content.palettes.trapdoors;
 
 import com.railwayteam.railways.content.palettes.doors.HingedDoorBlock;
 import com.railwayteam.railways.registry.CRBlockSetTypes;
-import com.railwayteam.railways.util.EntityUtils;
-import com.zurrtum.create.AllTags;
+import com.zurrtum.create_fly.AllTags;
 import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;

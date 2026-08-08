@@ -2,14 +2,13 @@ package com.railwayteam.railways.util.fabric;
 
 import com.railwayteam.railways.content.fuel.tank.FuelTankBlockEntity;
 import com.railwayteam.railways.multiloader.fluid.MultiloaderFluidStack;
-import com.zurrtum.create.content.processing.recipe.ProcessingRecipe;
-import com.zurrtum.create.content.processing.recipe.ProcessingRecipeBuilder;
+import com.zurrtum.create_fly.content.processing.recipe.ProcessingRecipe;
+import com.zurrtum.create_fly.content.processing.recipe.ProcessingRecipeBuilder;
 import com.zurrtum.create.infrastructure.fluids.FluidStack;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Nullable;
 
 public class FluidUtilsImpl {
