@@ -36,7 +36,7 @@
     "railways-common.mixins.json"
   ],
   "depends": {
-    "minecraft": "${minecraft_dependency_version}",
+    "minecraft": ">=${minecraft_dependency_version}",
     "fabricloader": ">=${fabric_loader_version}",
     "fabric-api": ">=${fabric_api_version}",
     "create": "${create_fabric_version_range}"

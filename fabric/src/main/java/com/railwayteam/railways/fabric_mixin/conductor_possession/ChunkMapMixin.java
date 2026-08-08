@@ -13,12 +13,16 @@ package com.railwayteam.railways.fabric_mixin.conductor_possession;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ChunkMap;
+import net.minecraft.server.level.ChunkTrackingView;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.entity.EntityAccess;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Routes Minecraft 26.2's native player chunk-tracking view through a possessed conductor.
@@ -29,7 +33,13 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  * and block-update recipients as one coherent operation.</p>
  */
 @Mixin(value = ChunkMap.class, priority = 1200)
-public class ChunkMapMixin {
+public abstract class ChunkMapMixin {
+    @Shadow
+    protected abstract int getPlayerViewDistance(ServerPlayer player);
+
+    @Shadow
+    protected abstract void applyChunkTrackingView(ServerPlayer player, ChunkTrackingView next);
+
     @Redirect(
         method = {"move", "updatePlayerPos"},
         at = @At(
@@ -43,16 +53,37 @@ public class ChunkMapMixin {
         return SectionPos.of(entity);
     }
 
-    @Redirect(
-        method = "updateChunkTracking",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/server/level/ServerPlayer;chunkPosition()Lnet/minecraft/world/level/ChunkPos;"
-        )
+    @Inject(
+            method = "updateChunkTracking",
+            at = @At("HEAD"),
+            cancellable = true
     )
-    private ChunkPos railways$useConductorChunkForTrackingView(ServerPlayer player) {
-        if (player.getCamera() instanceof ConductorEntity conductor)
-            return conductor.chunkPosition();
-        return player.chunkPosition();
+    private void railways$updateChunkTracking(
+            ServerPlayer player,
+            CallbackInfo ci
+    ) {
+        ChunkPos chunkPos = player.chunkPosition();
+
+        if (player.getCamera() instanceof ConductorEntity conductor) {
+            chunkPos = conductor.chunkPosition();
+        }
+
+        int playerViewDistance = this.getPlayerViewDistance(player);
+        ChunkTrackingView var5 = player.getChunkTrackingView();
+
+        if (var5 instanceof ChunkTrackingView.Positioned(ChunkPos center, int viewDistance)) {
+            if (center.equals(chunkPos)
+                    && viewDistance == playerViewDistance) {
+                ci.cancel();
+                return;
+            }
+        }
+
+        this.applyChunkTrackingView(
+                player,
+                ChunkTrackingView.of(chunkPos, playerViewDistance)
+        );
+
+        ci.cancel();
     }
 }
